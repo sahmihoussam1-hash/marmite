@@ -1,14 +1,13 @@
+import { Link } from "react-router";
+
 function CarteRecette({ recette }) {
   return (
-    <article>
-      <h2>{recette.titre}</h2>
-      <p>{recette.categorie}</p>
-      <ul>
-        {recette.ingredients.map((ingredient) => (
-          <li key={ingredient}>{ingredient}</li>
-        ))}
-      </ul>
-    </article>
+    <Link to={`/recettes/${recette.id}`} className="carte">
+      <article>
+        <h2>{recette.titre}</h2>
+        <p>{recette.categorie}</p>
+      </article>
+    </Link>
   );
 }
 
